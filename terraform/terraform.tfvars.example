@@ -1,0 +1,41 @@
+# AWS Region Configuration
+# Specify the AWS region where all resources will be created
+aws_region = "us-east-1"
+
+# EKS Cluster Configuration
+# Name of the EKS cluster - must be unique within the region
+cluster_name = "parking-system-eks"
+
+# Kubernetes version for the EKS cluster
+# Supported versions: 1.27, 1.28, 1.29
+cluster_version = "1.28"
+
+# VPC Configuration
+# CIDR block for the VPC - provides IP address range for all resources
+vpc_cidr = "10.0.0.0/16"
+
+# Availability zones for high availability
+# Must specify at least 2 AZs for production deployments
+availability_zones = ["us-east-1a", "us-east-1b"]
+
+# Public subnet CIDR blocks - for load balancers and NAT gateways
+# Must be within the VPC CIDR range
+public_subnet_cidrs = ["10.0.1.0/24", "10.0.2.0/24"]
+
+# Private subnet CIDR blocks - for EKS worker nodes
+# Must be within the VPC CIDR range
+private_subnet_cidrs = ["10.0.10.0/24", "10.0.11.0/24"]
+
+# Node Group Configuration
+# Instance types for EKS worker nodes
+# Recommended: t3.medium for development, m5.large for production
+node_instance_types = ["t3.medium"]
+
+# Desired number of worker nodes
+node_desired_size = 2
+
+# Minimum number of worker nodes (for auto-scaling)
+node_min_size = 2
+
+# Maximum number of worker nodes (for auto-scaling)
+node_max_size = 4

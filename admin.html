@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Admin Dashboard - Smart Parking Management System</title>
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-icon">🅿️</span>
+                <span>Smart Parking</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="user.html" class="nav-link">User Portal</a>
+                <a href="admin.html" class="nav-link active">Admin Portal</a>
+                <a href="history.html" class="nav-link">History</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Login Section (shown when not logged in) -->
+        <section class="login-section" id="loginSection">
+            <div class="login-icon">🔐</div>
+            <h2>Admin Login</h2>
+            <p class="login-subtitle">Enter your credentials to access the admin dashboard.</p>
+            
+            <div class="login-error" id="loginError">
+                Invalid username or password. Please try again.
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="adminUsername">Username</label>
+                    <input type="text" id="adminUsername" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    🔓 Login
+                </button>
+            </form>
+            
+            <p style="margin-top: 1.5rem; text-align: center; color: var(--text-secondary); font-size: 0.85rem;">
+                <strong>Demo Credentials:</strong><br>
+                Username: admin | Password: admin123
+            </p>
+        </section>
+
+        <!-- Admin Dashboard (shown when logged in) -->
+        <div id="adminDashboard" style="display: none;">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+                <div>
+                    <h1 class="dashboard-title">Admin Dashboard</h1>
+                    <p>Manage parking slots, view logs, and monitor vehicles.</p>
+                </div>
+                <button class="btn btn-secondary" onclick="logout()">
+                    🚪 Logout
+                </button>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon total">🅿️</div>
+                    <div class="stat-info">
+                        <h3>Total Slots</h3>
+                        <span class="stat-value" id="adminTotalSlots">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon available">✅</div>
+                    <div class="stat-info">
+                        <h3>Available</h3>
+                        <span class="stat-value" id="adminAvailableSlots">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon occupied">🚗</div>
+                    <div class="stat-info">
+                        <h3>Occupied</h3>
+                        <span class="stat-value" id="adminOccupiedSlots">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('slots')">🅿️ Manage Slots</button>
+                <button class="tab-btn" onclick="switchTab('vehicles')">🚗 Current Vehicles</button>
+                <button class="tab-btn" onclick="switchTab('logs')">📋 System Logs</button>
+                <button class="tab-btn" onclick="switchTab('settings')">⚙️ Settings</button>
+            </div>
+
+            <!-- Tab Content: Manage Slots -->
+            <div class="tab-content active" id="slotsTab">
+                <section class="form-section">
+                    <h2>➕ Add New Slot</h2>
+                    <form id="addSlotForm" style="display: flex; gap: 1rem; align-items: flex-end;">
+                        <div class="form-group" style="flex: 1; margin-bottom: 0;">
+                            <label for="newSlotName">Slot Name</label>
+                            <input type="text" id="newSlotName" placeholder="e.g., Slot 13">
+                        </div>
+                        <button type="submit" class="btn btn-success">
+                            ➕ Add Slot
+                        </button>
+                    </form>
+                </section>
+
+                <section class="parking-section" style="margin-top: 2rem;">
+                    <h2>📋 All Parking Slots</h2>
+                    <div class="slot-management" id="slotManagement">
+                        <!-- Slots will be rendered by JavaScript -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Tab Content: Current Vehicles -->
+            <div class="tab-content" id="vehiclesTab">
+                <section class="parking-section">
+                    <h2>🚗 Currently Parked Vehicles</h2>
+                    <div class="table-container">
+                        <table class="data-table" id="vehiclesTable">
+                            <thead>
+                                <tr>
+                                    <th>Vehicle No.</th>
+                                    <th>Owner</th>
+                                    <th>Slot</th>
+                                    <th>Entry Time</th>
+                                    <th>Duration</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vehiclesTableBody">
+                                <!-- Data will be rendered by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="empty-state" id="noVehiclesMessage" style="display: none;">
+                        <div class="empty-icon">🚗</div>
+                        <h3>No Vehicles Currently Parked</h3>
+                        <p>All parking slots are currently empty.</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Tab Content: System Logs -->
+            <div class="tab-content" id="logsTab">
+                <section class="parking-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h2>📋 System Logs</h2>
+                        <button class="btn btn-outline btn-sm" onclick="clearLogs()">
+                            🗑️ Clear Logs
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="logsTable">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Action</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+                            <tbody id="logsTableBody">
+                                <!-- Data will be rendered by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="empty-state" id="noLogsMessage" style="display: none;">
+                        <div class="empty-icon">📋</div>
+                        <h3>No Logs Available</h3>
+                        <p>System logs will appear here as actions are performed.</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Tab Content: Settings -->
+            <div class="tab-content" id="settingsTab">
+                <section class="parking-section">
+                    <h2>⚙️ System Settings</h2>
+                    
+                    <div class="alert alert-warning" style="margin-bottom: 1.5rem;">
+                        ⚠️ <strong>Warning:</strong> The following actions are irreversible. Use with caution.
+                    </div>
+                    
+                    <div style="display: grid; gap: 1.5rem;">
+                        <div style="padding: 1.5rem; background: #f8fafc; border-radius: 8px; border: 1px solid var(--border-color);">
+                            <h3 style="margin-bottom: 0.5rem;">🗑️ Clear All History</h3>
+                            <p style="color: var(--text-secondary); margin-bottom: 1rem;">Remove all parking history records. This will not affect currently parked vehicles.</p>
+                            <button class="btn btn-outline" onclick="clearAllHistory()">Clear History</button>
+                        </div>
+                        
+                        <div style="padding: 1.5rem; background: #f8fafc; border-radius: 8px; border: 1px solid var(--border-color);">
+                            <h3 style="margin-bottom: 0.5rem;">🔄 Reset System Data</h3>
+                            <p style="color: var(--text-secondary); margin-bottom: 1rem;">Reset all system data including slots, vehicles, history, and logs to default values.</p>
+                            <button class="btn btn-danger" onclick="resetSystem()">Reset All Data</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Edit Slot Modal -->
+    <div class="modal-overlay" id="editSlotModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Slot</h3>
+                <button class="modal-close" onclick="closeEditModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editSlotForm">
+                    <input type="hidden" id="editSlotId">
+                    <div class="form-group">
+                        <label for="editSlotName">Slot Name</label>
+                        <input type="text" id="editSlotName" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeEditModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveSlotEdit()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="confirmModalTitle">Confirm Action</h3>
+                <button class="modal-close" onclick="closeConfirmModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmModalMessage">Are you sure you want to proceed?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeConfirmModal()">Cancel</button>
+                <button class="btn btn-danger" id="confirmModalBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success/Error Alert -->
+    <div id="alertContainer" style="position: fixed; top: 100px; right: 20px; z-index: 1001; max-width: 350px;"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Smart Parking Management System &copy; 2024. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/storage.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
